@@ -31,6 +31,31 @@ export interface StudentAnswer {
   score: number; // 0-20 (for 5 questions = 100 total)
 }
 
+export interface BehavioralSignals {
+  typingSpeed: 'slow' | 'moderate' | 'fast';
+  pauses: string[];
+  editingPattern: 'minimal' | 'moderate' | 'extensive';
+  delayOnAbstract: boolean;
+  strongerOnConcrete: boolean;
+}
+
+export interface CognitivePatterns {
+  preferenceType: string[];
+  thinkingStyle: string[];
+  recallStrength: string;
+}
+
+export interface LearningStyleIndicators {
+  primaryStyle: LearningStyle[];
+  supportingIndicators: string[];
+}
+
+export interface AITutorPrompt {
+  level: 'nudge' | 'scaffold' | 'reteach' | 'challenge';
+  title: string;
+  prompts: string[];
+}
+
 export interface Analysis {
   id: string;
   lessonId: string;
@@ -40,6 +65,9 @@ export interface Analysis {
   learningStyles: LearningStyle[];
   summary: string;
   studentAnswers: StudentAnswer[];
+  behavioralSignals?: BehavioralSignals;
+  cognitivePatterns?: CognitivePatterns;
+  learningStyleIndicators?: LearningStyleIndicators;
   createdAt: Date;
 }
 

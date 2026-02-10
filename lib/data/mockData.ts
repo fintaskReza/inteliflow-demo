@@ -8,6 +8,7 @@ import {
   ComprehensionLevel,
   Question,
   StudentAnswer,
+  AITutorPrompt,
 } from '@/types';
 
 // Mock Lesson Data
@@ -116,6 +117,27 @@ export const mockAnalysis: Analysis = {
   learningStyles: ['visual', 'kinesthetic'],
   summary: 'Student shows conceptual understanding but needs reinforcement in historical reasoning. Demonstrates grasp of key events and figures but would benefit from deeper analysis of cause-and-effect relationships. Strong factual recall with room for growth in critical thinking and connecting concepts.',
   studentAnswers: mockStudentAnswers,
+  behavioralSignals: {
+    typingSpeed: 'moderate',
+    pauses: ['Short pauses before starting answers', 'Slightly longer delay on abstract concept question (Q5)'],
+    editingPattern: 'minimal',
+    delayOnAbstract: true,
+    strongerOnConcrete: true,
+  },
+  cognitivePatterns: {
+    preferenceType: ['Concrete examples over abstract relationships', 'Narrative explanations'],
+    thinkingStyle: ['Logical sequencing', 'Descriptive thinking'],
+    recallStrength: 'Strong recall when connecting to real-life contexts',
+  },
+  learningStyleIndicators: {
+    primaryStyle: ['visual', 'kinesthetic'],
+    supportingIndicators: [
+      'Clear understanding when describing processes visually',
+      'Strong performance when relating to hands-on contexts',
+      'Prefers step-by-step visual explanations',
+      'Limited use of abstract diagrammatic reasoning',
+    ],
+  },
   createdAt: new Date('2024-02-10'),
 };
 
@@ -331,3 +353,43 @@ export const generateParentReport = (studentId: string) => {
     assignment: mockAssignment,
   };
 };
+
+// AI Tutor Scaffolded Prompts (4 Levels: Nudge, Scaffold, Reteach, Challenge)
+export const aiTutorPrompts: AITutorPrompt[] = [
+  {
+    level: 'nudge',
+    title: 'Light Support - Gentle Hints',
+    prompts: [
+      'Say it out loud: The American Revolution happened because colonists wanted ____. Now write that blank in 8 words or fewer.',
+      'Circle two words that connect the causes: taxation and representation. How are they related?',
+      'Try adding one of these words to your answer: independence, liberty, self-governance, representation. Choose just one.',
+    ],
+  },
+  {
+    level: 'scaffold',
+    title: 'Step-by-Step Guidance',
+    prompts: [
+      'Use this frame: The colonists were unhappy about ____, ____ and ____. This led them to ____.',
+      'Create a two-column chart: Left = British Actions | Right = Colonial Reactions. Fill in one row at a time.',
+      'Finish this sentence: "Because Britain imposed taxes without colonial representation, the colonists felt ____."',
+    ],
+  },
+  {
+    level: 'reteach',
+    title: 'Micro-Lesson',
+    prompts: [
+      'Let\'s break it down: The Revolution had three main causes - economic (money/taxes), political (government/representation), and social (identity/culture). Which cause do you think was strongest?',
+      'Think about it this way: Imagine you had to pay taxes on everything you bought, but you couldn\'t vote on those taxes. How would that feel? That\'s what the colonists experienced.',
+      'Key concept: "No taxation without representation" meant colonists believed they shouldn\'t pay taxes to a government where they had no voice. Can you explain this in your own words now?',
+    ],
+  },
+  {
+    level: 'challenge',
+    title: 'Extension Question',
+    prompts: [
+      'Advanced thinking: If the British government had given the colonists representation in Parliament, do you think the Revolution would still have happened? Why or why not?',
+      'Compare and contrast: How were the causes of the American Revolution similar to or different from other independence movements in history?',
+      'System analysis: How did the economic, political, and social causes interconnect and reinforce each other? Create a diagram showing these connections.',
+    ],
+  },
+];

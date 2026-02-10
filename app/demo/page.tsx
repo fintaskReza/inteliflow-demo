@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Loader2, CheckCircle, Brain, Sparkles } from 'lucide-react';
+import { Loader2, CheckCircle, Brain, Sparkles, MessageCircle, Lightbulb, GraduationCap, Zap } from 'lucide-react';
 import { useApp } from '@/lib/stores/AppContext';
 import { useRouter } from 'next/navigation';
 import {
@@ -283,7 +283,7 @@ export default function StudentDemoPage() {
               </div>
 
               {/* Analysis Summary */}
-              <div>
+              <div className="mb-6">
                 <span className="font-semibold text-gray-700 block mb-2">
                   Analysis Summary:
                 </span>
@@ -291,6 +291,60 @@ export default function StudentDemoPage() {
                   <p className="text-gray-700 leading-relaxed">{analysis.summary}</p>
                 </div>
               </div>
+
+              {/* Behavioral & Cognitive Signals */}
+              {analysis.behavioralSignals && (
+                <div className="mb-6">
+                  <span className="font-semibold text-gray-700 block mb-3">
+                    Behavioral & Cognitive Signals:
+                  </span>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                      <h4 className="font-semibold text-blue-900 mb-2 text-sm">Digital Signals</h4>
+                      <ul className="space-y-1 text-sm text-gray-700">
+                        <li>• Typing speed: {analysis.behavioralSignals.typingSpeed}</li>
+                        {analysis.behavioralSignals.pauses.map((pause, idx) => (
+                          <li key={idx}>• {pause}</li>
+                        ))}
+                        <li>• Editing pattern: {analysis.behavioralSignals.editingPattern}</li>
+                      </ul>
+                    </div>
+                    {analysis.cognitivePatterns && (
+                      <div className="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                        <h4 className="font-semibold text-purple-900 mb-2 text-sm">Cognitive Patterns</h4>
+                        <ul className="space-y-1 text-sm text-gray-700">
+                          {analysis.cognitivePatterns.preferenceType.map((pref, idx) => (
+                            <li key={idx}>• {pref}</li>
+                          ))}
+                          {analysis.cognitivePatterns.thinkingStyle.map((style, idx) => (
+                            <li key={idx}>• {style}</li>
+                          ))}
+                          <li>• {analysis.cognitivePatterns.recallStrength}</li>
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Learning Style Detection Indicators */}
+              {analysis.learningStyleIndicators && (
+                <div className="mb-6">
+                  <span className="font-semibold text-gray-700 block mb-3">
+                    Learning Style Detection - Supporting Indicators:
+                  </span>
+                  <div className="bg-amber-50 p-4 rounded-lg border border-amber-200">
+                    <ul className="space-y-2 text-sm text-gray-700">
+                      {analysis.learningStyleIndicators.supportingIndicators.map((indicator, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="text-amber-600 mt-1">✓</span>
+                          <span>{indicator}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
 
               {/* Next Steps */}
               <div className="mt-6 pt-6 border-t border-gray-200">
@@ -301,6 +355,104 @@ export default function StudentDemoPage() {
                 >
                   View Personalized Assignment
                 </Button>
+              </div>
+            </Card>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* AI Tutor Scaffolded Prompts */}
+      <AnimatePresence>
+        {showAnalysis && analysis && (
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={fadeInUp}
+            transition={{ duration: 0.5, delay: 0.6 }}
+          >
+            <Card className="p-6 border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 to-purple-50">
+              <div className="flex items-center gap-2 mb-6">
+                <MessageCircle className="w-8 h-8 text-indigo-600" />
+                <h2 className="text-2xl font-bold">AI Tutor Scaffolded Support</h2>
+              </div>
+              <p className="text-gray-600 mb-6">
+                Multi-level support system adapts to student needs - from gentle nudges to comprehensive reteaching
+              </p>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                {/* Level 1: Nudge */}
+                <div className="bg-white p-5 rounded-lg border-2 border-green-200">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Lightbulb className="w-6 h-6 text-green-600" />
+                    <h3 className="font-bold text-green-900">Level 1: Nudge</h3>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-3">Light hints to guide thinking</p>
+                  <ul className="space-y-2 text-sm text-gray-700">
+                    <li className="pl-3 border-l-2 border-green-300">
+                      &quot;Say it out loud: The American Revolution happened because colonists wanted ____. Now write that blank in 8 words or fewer.&quot;
+                    </li>
+                    <li className="pl-3 border-l-2 border-green-300">
+                      &quot;Circle two words that connect the causes: taxation and representation. How are they related?&quot;
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Level 2: Scaffold */}
+                <div className="bg-white p-5 rounded-lg border-2 border-blue-200">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Brain className="w-6 h-6 text-blue-600" />
+                    <h3 className="font-bold text-blue-900">Level 2: Scaffold</h3>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-3">Step-by-step guidance</p>
+                  <ul className="space-y-2 text-sm text-gray-700">
+                    <li className="pl-3 border-l-2 border-blue-300">
+                      &quot;Use this frame: The colonists were unhappy about ____, ____ and ____. This led them to ____.&quot;
+                    </li>
+                    <li className="pl-3 border-l-2 border-blue-300">
+                      &quot;Create a two-column chart: Left = British Actions | Right = Colonial Reactions.&quot;
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Level 3: Reteach */}
+                <div className="bg-white p-5 rounded-lg border-2 border-amber-200">
+                  <div className="flex items-center gap-2 mb-3">
+                    <GraduationCap className="w-6 h-6 text-amber-600" />
+                    <h3 className="font-bold text-amber-900">Level 3: Reteach</h3>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-3">Micro-lesson with examples</p>
+                  <ul className="space-y-2 text-sm text-gray-700">
+                    <li className="pl-3 border-l-2 border-amber-300">
+                      &quot;The Revolution had three main causes - economic (money/taxes), political (government/representation), and social (identity/culture).&quot;
+                    </li>
+                    <li className="pl-3 border-l-2 border-amber-300">
+                      &quot;Imagine you had to pay taxes on everything but couldn&apos;t vote on those taxes. That&apos;s what colonists experienced.&quot;
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Level 4: Challenge */}
+                <div className="bg-white p-5 rounded-lg border-2 border-purple-200">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Zap className="w-6 h-6 text-purple-600" />
+                    <h3 className="font-bold text-purple-900">Level 4: Challenge</h3>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-3">Extension for advanced learners</p>
+                  <ul className="space-y-2 text-sm text-gray-700">
+                    <li className="pl-3 border-l-2 border-purple-300">
+                      &quot;If the British had given colonists representation in Parliament, would the Revolution still have happened? Why or why not?&quot;
+                    </li>
+                    <li className="pl-3 border-l-2 border-purple-300">
+                      &quot;How did economic, political, and social causes interconnect? Create a diagram showing connections.&quot;
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-6 p-4 bg-indigo-100 rounded-lg border border-indigo-200">
+                <p className="text-sm text-indigo-900 font-medium">
+                  <strong>Tutor Guardrails:</strong> Never give full answers • Always ask for next small step • Encourage revision: &quot;Add one detail. Add one connection.&quot;
+                </p>
               </div>
             </Card>
           </motion.div>
